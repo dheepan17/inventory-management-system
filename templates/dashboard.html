@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card shadow-sm">
+<div class="card-body">
+<h5>Total Products</h5>
+<h2>{{ total_products }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow-sm">
+<div class="card-body">
+<h5>Total Categories</h5>
+<h2>{{ total_categories }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow-sm">
+<div class="card-body">
+<h5>Low Stock</h5>
+<h2>{{ low_stock }}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">Stock Analytics</h4>
+
+<canvas id="stockChart"></canvas>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('stockChart');
+
+const chart = new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: {{ product_names | safe }},
+
+datasets: [{
+
+label: 'Stock Quantity',
+
+data: {{ stock_values | safe }}
+
+}]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+display: true
+}
+
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}

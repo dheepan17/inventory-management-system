@@ -1,0 +1,159 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<h3>Products</h3>
+
+<button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModal">
+Add Product
+</button>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<form method="POST" action="/search" class="mb-3">
+
+<div class="input-group">
+
+<input type="text" name="keyword" class="form-control" placeholder="Search product">
+
+<button class="btn btn-primary">Search</button>
+
+</div>
+
+</form>
+
+
+<!-- PRODUCT TABLE -->
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for p in products %}
+
+<tr>
+
+<td>{{ p.ProductID }}</td>
+<td>{{ p.ProductName }}</td>
+<td>{{ p.category_name }}</td>
+<td>{{ p.Price }}</td>
+<td>{{ p.StockQuantity }}</td>
+
+<td>
+
+<a href="/delete/{{p.ProductID}}" class="btn btn-danger btn-sm">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+<!-- ADD PRODUCT MODAL -->
+
+<div class="modal fade" id="addModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Add Product</h5>
+
+<button class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form method="POST" action="/add_product">
+
+<div class="mb-3">
+
+<label>Product Name</label>
+
+<input type="text" name="name" class="form-control" required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Category</label>
+
+<select name="category" class="form-control">
+
+{% for c in categories %}
+
+<option value="{{c.category_name}}">
+
+{{c.category_name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Price</label>
+
+<input type="number" name="price" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Stock</label>
+
+<input type="number" name="stock" class="form-control">
+
+</div>
+
+<button class="btn btn-success w-100">
+
+Add Product
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

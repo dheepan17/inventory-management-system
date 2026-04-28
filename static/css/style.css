@@ -1,0 +1,52 @@
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+}
+
+.sidebar{
+width:220px;
+height:100vh;
+background:#343a40;
+color:white;
+position:fixed;
+}
+
+.sidebar .logo{
+padding:20px;
+text-align:center;
+border-bottom:1px solid #555;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar ul li{
+padding:15px 20px;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+display:block;
+}
+
+.sidebar ul li:hover{
+background:#495057;
+}
+
+.content{
+margin-left:220px;
+width:100%;
+}
+
+.topbar{
+height:60px;
+background:white;
+display:flex;
+align-items:center;
+padding-left:20px;
+box-shadow:0px 2px 5px rgba(0,0,0,0.1);
+}

@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<h3>Suppliers</h3>
+
+<button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#supplierModal">
+Add Supplier
+</button>
+
+</div>
+
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Address</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for s in suppliers %}
+
+<tr>
+
+<td>{{s.SupplierID}}</td>
+<td>{{s.SupplierName}}</td>
+<td>{{s.Phone}}</td>
+<td>{{s.Address}}</td>
+
+<td>
+
+<a href="/delete_supplier/{{s.SupplierID}}" class="btn btn-danger btn-sm">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+<!-- Add Supplier Modal -->
+
+<div class="modal fade" id="supplierModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Add Supplier</h5>
+
+<button class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form method="POST" action="/add_supplier">
+
+<div class="mb-3">
+
+<label>Supplier Name</label>
+
+<input type="text" name="name" class="form-control" required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Phone</label>
+
+<input type="text" name="phone" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Address</label>
+
+<input type="text" name="address" class="form-control">
+
+</div>
+
+<button class="btn btn-success w-100">
+
+Add Supplier
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
