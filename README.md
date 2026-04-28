@@ -39,35 +39,6 @@ Tools
 
 ---
 
-# Project Structure
-inventory-system
-│
-├── app.py
-├── database.db
-│
-├── templates
-│ ├── login.html
-│ ├── dashboard.html
-│ ├── products.html
-│ ├── suppliers.html
-│ ├── transactions.html
-│
-├── static
-│ ├── css
-│ │ └── style.css
-│ ├── js
-│ │ └── script.js
-│
-├── screenshots
-│ ├── dashboard.png
-│ ├── products.png
-│ ├── suppliers.png
-│
-├── requirements.txt
-└── README.md
-
----
-
 # Database Tables
 
 ## Users
@@ -185,6 +156,10 @@ View statistics including:
 ## Suppliers Page
 
 ![Suppliers](screenshots/suppliers.png)
+
+## Transactions Page
+
+![transactions](screenshots/transactions.png)
 
 ---
 
